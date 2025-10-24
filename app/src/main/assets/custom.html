@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>自定义模式 - 连连看小游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#fafafa">
+</head>
+<body>
+    <div class="game-container" id="gameContainer">
+        <div class="game-content">
+            <header class="game-header">
+                <div class="header-top">
+                    <h1>⚙️ 自定义模式</h1>
+                </div>
+
+                <!-- 按钮控制栏 -->
+                <div class="button-controls">
+                    <button class="back-btn" id="backBtn">← 返回</button>
+                    <button class="config-btn" id="configBtn">⚙️ 配置</button>
+                    <button id="customStartPauseBtn" class="btn btn-primary compact-btn">▶️ 开始</button>
+                    <button id="customRestartBtn" class="btn btn-secondary compact-btn">🔄 重开</button>
+                    <button id="customHintBtn" class="btn btn-hint compact-btn">💡 提示</button>
+                    <button id="customShuffleBtn" class="btn btn-shuffle compact-btn">🔀 重排</button>
+                </div>
+
+                <!-- 状态栏 - 包含配置信息 -->
+                <div class="game-info">
+                    <div class="score">
+                        <span>得分: </span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="time">
+                        <span>时间: </span>
+                        <span id="time">0</span>
+                    </div>
+                    <div class="config-display" id="configDisplay">
+                        <span id="configText">点击配置开始</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <main class="game-main">
+                <div class="game-board" id="gameBoard">
+                    <!-- 游戏格子将通过JavaScript动态生成 -->
+                </div>
+            </main>
+        </div>
+
+        <div class="game-overlay" id="gameOverlay">
+            <div class="overlay-content">
+                <h2 id="overlayTitle">游戏结束</h2>
+                <p id="overlayMessage">恭喜完成游戏！</p>
+                <button id="playAgainBtn" class="btn btn-primary">再玩一次</button>
+            </div>
+        </div>
+
+        <!-- 配置弹框 -->
+        <div class="config-modal" id="configModal">
+            <div class="config-modal-content">
+                <div class="config-modal-header">
+                    <h2>⚙️ 游戏配置</h2>
+                    <button class="config-close-btn" id="configCloseBtn">✕</button>
+                </div>
+
+                <div class="config-form">
+                    <div class="config-group">
+                        <label>🎨 主题选择</label>
+                        <div class="config-options">
+                            <button class="config-option active" data-theme="fruits">🍎 水果</button>
+                            <button class="config-option" data-theme="animals">🐶 动物</button>
+                            <button class="config-option" data-theme="shapes">🔴 图形</button>
+                            <button class="config-option" data-theme="faces">😀 表情</button>
+                            <button class="config-option" data-theme="sports">⚽ 运动</button>
+                            <button class="config-option" data-theme="food">🍕 美食</button>
+                            <button class="config-option" data-theme="numbers">1️⃣ 数字</button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label>📐 格子布局</label>
+                        <div class="config-options">
+                            <button class="config-option" data-size="small">📱 小型 (4×6)</button>
+                            <button class="config-option" data-size="medium">💻 中型 (5×6)</button>
+                            <button class="config-option active" data-size="auto">🔄 自适应</button>
+                            <button class="config-option" data-size="large">🖥️ 大型 (6×8)</button>
+                            <button class="config-option" data-size="xlarge">📺 超大 (8×10)</button>
+                            <button class="config-option" data-size="custom">✏️ 自定义</button>
+                        </div>
+                        <div class="custom-size-input" id="customSizeInput" style="display: none;">
+                            <label style="color: #4a5568; font-weight: 600; margin-right: 10px;">自定义尺寸:</label>
+                            <input type="number" id="customRows" min="3" max="12" value="4" placeholder="行数">
+                            <span>×</span>
+                            <input type="number" id="customCols" min="4" max="12" value="6" placeholder="列数">
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label>🎯 游戏难度</label>
+                        <div class="config-options">
+                            <button class="config-option" data-difficulty="easy">🟢 简单</button>
+                            <button class="config-option active" data-difficulty="medium">🟡 中等</button>
+                            <button class="config-option" data-difficulty="hard">🔴 困难</button>
+                            <button class="config-option" data-difficulty="expert">⚫ 专家</button>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label>🔀 排列复杂度</label>
+                        <div class="config-options">
+                            <button class="config-option" data-arrangement="simple">🟢 简单</button>
+                            <button class="config-option active" data-arrangement="moderate">🟡 中等</button>
+                            <button class="config-option" data-arrangement="complex">🔴 复杂</button>
+                            <button class="config-option" data-arrangement="nightmare">💀 噩梦</button>
+                        </div>
+                    </div>
+
+                    <button class="config-confirm-btn" id="configConfirmBtn">✓ 确认配置</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 模块化JavaScript文件 - 按依赖顺序加载 -->
+    <!-- 基础模块 -->
+    <script src="js/GameConfig.js"></script>
+    <script src="js/Utils.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/BackgroundManager.js"></script>
+
+    <!-- 核心模块 -->
+    <script src="js/GameState.js"></script>
+    <script src="js/GameBoard.js"></script>
+
+    <!-- 自定义模式专用入口 -->
+    <script src="js/CustomGame.js"></script>
+</body>
+</html>

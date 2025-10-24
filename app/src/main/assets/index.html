@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>连连看小游戏 - 模式选择</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#fafafa">
+</head>
+<body>
+    <!-- 模式选择界面 -->
+    <div class="mode-selection-screen" id="modeSelectionScreen" style="background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);">
+        <div class="mode-selection-content">
+            <div class="mode-header">
+                <h1>👶 宝宝专属连连看</h1>
+                <p>选择游戏模式开始游戏</p>
+            </div>
+
+            <!-- 设置按钮组 -->
+            <div class="home-settings-buttons">
+                <button class="settings-btn" id="backgroundSettingsBtn" title="背景设置">🎨 背景</button>
+                <button class="settings-btn" id="audioSettingsBtn" title="音效设置">🔊 音效</button>
+            </div>
+
+            <div class="mode-options">
+                <div class="mode-card" id="adventureModeCard">
+                    <div class="mode-icon">🚀</div>
+                    <h3>闯关模式</h3>
+                    <p id="adventureProgress">挑战不同难度的关卡<br>逐步提升你的技能</p>
+                    <button class="mode-btn" id="adventureModeBtn">开始闯关</button>
+                </div>
+                <div class="mode-card" id="customModeCard">
+                    <div class="mode-icon">⚙️</div>
+                    <h3>自定义模式</h3>
+                    <p>自由设置游戏参数<br>享受个性化体验</p>
+                    <button class="mode-btn" id="customModeBtn">自定义游戏</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 背景设置弹框 -->
+    <div class="background-modal" id="backgroundModal">
+        <div class="background-modal-content">
+            <div class="background-modal-header">
+                <h2>🎨 背景设置</h2>
+                <button class="background-close-btn" id="backgroundCloseBtn">✕</button>
+            </div>
+
+            <div class="background-tabs">
+                <button class="background-tab active" data-tab="game">🎮 游戏风格</button>
+                <button class="background-tab" data-tab="animated">✨ 动画效果</button>
+                <button class="background-tab" data-tab="classic">🌈 经典渐变</button>
+                <button class="background-tab" data-tab="image">🖼️ 精美图片</button>
+                <button class="background-tab" data-tab="custom">📁 自定义</button>
+            </div>
+
+            <div class="background-tab-content">
+                <div class="tab-pane active" id="gameTab"></div>
+                <div class="tab-pane" id="animatedTab"></div>
+                <div class="tab-pane" id="classicTab"></div>
+                <div class="tab-pane" id="imageTab"></div>
+                <div class="tab-pane" id="customTab">
+                    <div class="custom-upload-section">
+                        <button class="upload-background-btn" id="uploadBackgroundBtn">📁 选择图片</button>
+                        <button class="reset-background-btn" id="resetBackgroundBtn">🔄 重置为默认</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音效设置弹框 -->
+    <div class="audio-modal" id="audioModal">
+        <div class="audio-modal-content">
+            <div class="audio-modal-header">
+                <h2>🔊 音效设置</h2>
+                <button class="audio-close-btn" id="audioCloseBtn">✕</button>
+            </div>
+
+            <div class="audio-settings">
+                <!-- 总开关 -->
+                <div class="audio-setting-item">
+                    <label>🔊 总音效开关</label>
+                    <button class="audio-toggle-btn" id="audioToggleBtn">🔊 已开启</button>
+                </div>
+                <p class="audio-description">控制游戏中的所有音效</p>
+
+                <!-- 音量控制 -->
+                <div class="audio-setting-item" style="margin-top: 15px;">
+                    <label>🔈 音量</label>
+                    <div class="volume-control">
+                        <input type="range" id="volumeSlider" min="0" max="100" value="50" class="volume-slider">
+                        <span id="volumeValue" class="volume-value">50%</span>
+                    </div>
+                </div>
+
+                <!-- 音效预设选择 -->
+                <div class="audio-preset-section" style="margin-top: 20px;">
+                    <h3 style="color: #4a5568; font-size: 1rem; margin-bottom: 10px;">🎵 音效预设</h3>
+                    <div class="audio-preset-grid" id="audioPresetGrid">
+                        <!-- 预设选项将由JavaScript动态填充 -->
+                    </div>
+                </div>
+
+                <!-- 音效类型开关 -->
+                <div class="audio-types-section" style="margin-top: 20px;">
+                    <h3 style="color: #4a5568; font-size: 1rem; margin-bottom: 10px;">音效类型</h3>
+
+                    <div class="audio-type-item">
+                        <label>🖱️ 点击音效</label>
+                        <button class="audio-type-toggle" id="clickSoundToggle">🔊 开启</button>
+                    </div>
+                    <p class="audio-type-desc">格子选择和错误匹配音效</p>
+
+                    <div class="audio-type-item">
+                        <label>✨ 匹配音效</label>
+                        <button class="audio-type-toggle" id="matchSoundToggle">🔊 开启</button>
+                    </div>
+                    <p class="audio-type-desc">成功匹配时的音效</p>
+
+                    <div class="audio-type-item">
+                        <label>🎮 游戏音效</label>
+                        <button class="audio-type-toggle" id="gameSoundToggle">🔊 开启</button>
+                    </div>
+                    <p class="audio-type-desc">开始游戏和完成关卡音效</p>
+
+                    <div class="audio-type-item">
+                        <label>🔘 按钮音效</label>
+                        <button class="audio-type-toggle" id="buttonSoundToggle">🔊 开启</button>
+                    </div>
+                    <p class="audio-type-desc">提示、重排等按钮音效</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 基础模块 - 异步加载以提升性能 -->
+    <script src="js/GameConfig.js" defer></script>
+    <script src="js/Utils.js" defer></script>
+    <script src="js/GameState.js" defer></script>
+    <script src="js/AudioManager.js" defer></script>
+    <script src="js/BackgroundManager.js" defer></script>
+
+    <!-- 主页专用JavaScript -->
+    <script src="js/HomePage.js" defer></script>
+
+    <!-- 应用背景设置 - 使用requestAnimationFrame优化 -->
+    <script>
+        // 立即显示页面,避免白屏
+        document.addEventListener('DOMContentLoaded', () => {
+            // 使用双重RAF确保渲染稳定
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    const bgManager = new BackgroundManager();
+                    const screen = document.getElementById('modeSelectionScreen');
+                    const bgInfo = bgManager.getCurrentBackgroundInfo();
+
+                    if (bgInfo.type === 'preset' && bgInfo.value) {
+                        screen.style.background = bgInfo.value;
+                    } else if (bgInfo.type === 'custom' && bgInfo.value) {
+                        screen.style.background = `url(${bgInfo.value})`;
+                        screen.style.backgroundSize = 'cover';
+                        screen.style.backgroundPosition = 'center';
+                        screen.style.backgroundRepeat = 'no-repeat';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

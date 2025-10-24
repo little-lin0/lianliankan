@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(if not exist \"D:\\work_project\\seesee\\app\\src\\main\\assets\\images\" mkdir \"D:\\work_project\\seesee\\app\\src\\main\\assets\\images\")",
+      "Bash(./gradlew assembleDebug:*)",
+      "Bash(dir:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

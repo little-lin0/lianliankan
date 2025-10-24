@@ -1,0 +1,24 @@
+{
+  "short_name": "连连看",
+  "name": "连连看小游戏",
+  "description": "一个功能完整的H5连连看游戏，支持多种主题",
+  "icons": [
+    {
+      "src": "icon.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "categories": ["games", "entertainment"],
+  "lang": "zh-CN"
+}

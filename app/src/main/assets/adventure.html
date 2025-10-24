@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <title>闯关模式 - 连连看小游戏</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#fafafa">
+</head>
+<body>
+    <div class="game-container" id="gameContainer">
+        <div class="game-content">
+            <header class="game-header">
+                <div class="header-top">
+                    <h1>🚀 闯关模式 - 第<span id="level">1</span>关</h1>
+                </div>
+
+                <!-- 按钮控制栏 -->
+                <div class="button-controls">
+                    <button class="back-btn" id="backBtn">← 返回</button>
+                    <button id="levelSelectBtn" class="btn btn-info compact-btn">📋 选关</button>
+                    <button id="adventureStartPauseBtn" class="btn btn-primary compact-btn">▶️ 开始</button>
+                    <button id="adventureRestartBtn" class="btn btn-secondary compact-btn">🔄 重开</button>
+                    <button id="adventureHintBtn" class="btn btn-hint compact-btn">💡 提示</button>
+                    <button id="adventureShuffleBtn" class="btn btn-shuffle compact-btn">🔀 重排</button>
+                    <button id="adventureNextBtn" class="btn btn-warning compact-btn" style="display: none;">⏭️ 下一关</button>
+                </div>
+
+                <!-- 状态栏 -->
+                <div class="game-info">
+                    <div class="score">
+                        <span>得分: </span>
+                        <span id="score">0</span>
+                    </div>
+                    <div class="time">
+                        <span>时间: </span>
+                        <span id="time">0</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="game-main">
+                <div class="game-board" id="gameBoard">
+                    <!-- 游戏格子将通过JavaScript动态生成 -->
+                </div>
+            </main>
+        </div>
+
+        <div class="game-overlay" id="gameOverlay">
+            <div class="overlay-content">
+                <h2 id="overlayTitle">游戏结束</h2>
+                <p id="overlayMessage">恭喜完成游戏！</p>
+                <button id="playAgainBtn" class="btn btn-primary">再玩一次</button>
+            </div>
+        </div>
+
+        <!-- 关卡选择弹窗 -->
+        <div class="level-select-modal" id="levelSelectModal">
+            <div class="level-select-content">
+                <div class="level-select-header">
+                    <h2>选择关卡</h2>
+                    <button class="close-btn" id="levelSelectCloseBtn">✕</button>
+                </div>
+                <div class="level-select-info">
+                    <p>已解锁关卡：<span id="unlockedLevels">1</span> | 最高完成：<span id="maxCompleted">0</span></p>
+                    <button class="unlock-all-btn" id="unlockAllBtn">🔓 解锁全部关卡</button>
+                </div>
+                <div class="level-select-grid" id="levelSelectGrid">
+                    <!-- 关卡按钮将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模块化JavaScript文件 - 按依赖顺序加载 -->
+    <!-- 基础模块 -->
+    <script src="js/GameConfig.js"></script>
+    <script src="js/Utils.js"></script>
+    <script src="js/AudioManager.js"></script>
+    <script src="js/BackgroundManager.js"></script>
+
+    <!-- 核心模块 -->
+    <script src="js/GameState.js"></script>
+    <script src="js/GameBoard.js"></script>
+    <script src="js/AdventureMode.js"></script>
+
+    <!-- 闯关模式专用入口 -->
+    <script src="js/AdventureGame.js"></script>
+</body>
+</html>

@@ -1,0 +1,2863 @@
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+/* 模式选择界面样式 */
+.mode-selection-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 30px 10px;
+}
+
+.mode-selection-content {
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    margin: auto;
+    padding: 20px 0;
+}
+
+.mode-header h1 {
+    font-size: 2.5rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0 0 10px 0;
+}
+
+.mode-header p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 20px 0;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.mode-options {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 10px;
+    margin-bottom: 0;
+    width: 80%;
+}
+
+.mode-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 10px 8px;
+    min-width: 130px;
+    max-width: 160px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    /* GPU加速 */
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+    /* 确保flex item不会超出容器 */
+    flex: 0 0 auto;
+    margin: 0 auto;
+}
+
+.mode-card:hover {
+    transform: translateY(-10px) translateZ(0);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.mode-icon {
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.mode-card h3 {
+    font-size: 0.95rem;
+    color: white;
+    margin: 0 0 6px 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    font-weight: bold;
+}
+
+.mode-card p {
+    font-size: 0.68rem;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 0 10px 0;
+    line-height: 1.3;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.mode-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.mode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.mode-btn:active {
+    transform: translateY(0);
+}
+
+/* 游戏头部返回按钮样式 */
+.header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.back-btn {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.back-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.mode-indicator {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+.game-header h1 {
+    text-align: center;
+    color: white;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 按钮控制栏 */
+.button-controls {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    margin-bottom: 6px;
+    flex-wrap: nowrap;
+    justify-content: center;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.button-controls::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+}
+
+.compact-btn {
+    padding: 5px 8px !important;
+    font-size: 0.7rem !important;
+    border-radius: 6px !important;
+    min-width: auto !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15) !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+.compact-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.config-btn {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.config-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+}
+
+/* 首页设置按钮 */
+.home-settings-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin: 15px 0 20px 0;
+    flex-wrap: wrap;
+}
+
+.settings-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.settings-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+.settings-btn:active {
+    transform: translateY(0);
+}
+
+/* 音效设置弹框 */
+.audio-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    backdrop-filter: blur(5px);
+}
+
+.audio-modal.show {
+    display: flex;
+}
+
+.audio-modal-content {
+    background: white;
+    border-radius: 15px;
+    padding: 15px;
+    max-width: 350px;
+    width: 85%;
+    max-height: 75vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.audio-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.audio-modal-header h2 {
+    color: #4a5568;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.audio-close-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.audio-close-btn:hover {
+    background: #cbd5e0;
+    transform: rotate(90deg);
+}
+
+.audio-settings {
+    padding: 5px 0 10px 0;
+}
+
+.audio-setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.audio-setting-item label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.audio-toggle-btn {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+}
+
+.audio-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(72, 187, 120, 0.4);
+}
+
+.audio-toggle-btn.disabled {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+}
+
+.audio-description {
+    color: #718096;
+    font-size: 0.75rem;
+    margin: 6px 0 0 0;
+    line-height: 1.4;
+}
+
+/* 音量控制 */
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+}
+
+.volume-slider {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #e2e8f0;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.volume-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.volume-value {
+    min-width: 45px;
+    text-align: center;
+    font-weight: 600;
+    color: #667eea;
+}
+
+/* 音效类型设置 */
+.audio-types-section {
+    padding-top: 10px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.audio-type-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.audio-type-item label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.audio-type-toggle {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
+}
+
+.audio-type-toggle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.4);
+}
+
+.audio-type-toggle.disabled {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    box-shadow: 0 2px 8px rgba(160, 174, 192, 0.3);
+}
+
+.audio-type-desc {
+    color: #a0aec0;
+    font-size: 0.68rem;
+    margin: 0 0 8px 0;
+    padding-left: 2px;
+}
+
+/* 音效预设样式 */
+.audio-preset-section {
+    padding-top: 10px;
+    border-top: 2px solid #e2e8f0;
+}
+
+.audio-preset-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.audio-preset-card {
+    background: #f7fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.audio-preset-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-color: #667eea;
+}
+
+.audio-preset-card.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+}
+
+.audio-preset-card.active::before {
+    content: '✓';
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    background: #667eea;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.audio-preset-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 4px;
+}
+
+.audio-preset-desc {
+    font-size: 0.7rem;
+    color: #718096;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.audio-preset-test-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+    width: 100%;
+}
+
+.audio-preset-test-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .mode-selection-screen {
+        padding: 20px 10px;
+        align-items: flex-start;
+    }
+
+    .mode-selection-content {
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    .mode-header h1 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    .mode-header p {
+        font-size: 1rem;
+        margin-bottom: 15px;
+    }
+
+    .mode-options {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 5px;
+    }
+
+    .mode-card {
+        min-width: auto;
+        /*max-width: none;*/
+        width: 100%;
+        padding: 14px 12px;
+        border-radius: 12px;
+    }
+
+    .mode-icon {
+        font-size: 2.2rem;
+        margin-bottom: 8px;
+    }
+
+    .header-top {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .game-header h1 {
+        font-size: 1rem;
+        flex: 1;
+        margin: 0 10px;
+    }
+
+    .mode-indicator {
+        font-size: 0.6rem;
+        padding: 3px 8px;
+    }
+
+    .home-settings-buttons {
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .settings-btn {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+    }
+
+    .audio-modal-content {
+        padding: 15px;
+        max-height: 80vh;
+        width: 90%;
+    }
+
+    .audio-modal-header {
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+
+    .audio-modal-header h2 {
+        font-size: 1rem;
+    }
+
+    .audio-close-btn {
+        width: 26px;
+        height: 26px;
+        font-size: 0.9rem;
+    }
+
+    .audio-setting-item {
+        margin-bottom: 8px;
+    }
+
+    .audio-setting-item label {
+        font-size: 0.85rem;
+    }
+
+    .audio-toggle-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .audio-type-item label {
+        font-size: 0.75rem;
+    }
+
+    .audio-type-toggle {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+
+    .audio-preset-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .audio-preset-card {
+        padding: 10px;
+    }
+
+    .audio-preset-section h3,
+    .audio-types-section h3 {
+        font-size: 0.85rem !important;
+        margin-bottom: 6px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .mode-selection-screen {
+        padding: 15px 8px;
+    }
+
+    .mode-selection-content {
+        padding: 5px 0;
+    }
+
+    .mode-header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+    }
+
+    .mode-header p {
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .mode-options {
+        gap: 12px;
+    }
+
+    .mode-card {
+        padding: 12px 10px;
+        border-radius: 12px;
+    }
+
+    .mode-card h3 {
+        font-size: 0.95rem;
+        margin-bottom: 6px;
+    }
+
+    .mode-card p {
+        font-size: 0.68rem;
+        margin-bottom: 10px;
+    }
+
+    .mode-btn {
+        padding: 6px 16px;
+        font-size: 0.8rem;
+        border-radius: 14px;
+    }
+
+    .back-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .home-settings-buttons {
+        gap: 8px;
+        margin: 12px 0;
+    }
+
+    .settings-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .audio-modal-content {
+        padding: 12px;
+        width: 92%;
+        max-height: 85vh;
+    }
+
+    .audio-modal-header {
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+    }
+
+    .audio-modal-header h2 {
+        font-size: 0.95rem;
+    }
+
+    .audio-close-btn {
+        width: 24px;
+        height: 24px;
+        font-size: 0.9rem;
+    }
+
+    .audio-settings {
+        padding: 3px 0 8px 0;
+    }
+
+    .audio-setting-item {
+        margin-bottom: 8px;
+    }
+
+    .audio-setting-item label {
+        font-size: 0.8rem;
+    }
+
+    .audio-toggle-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .audio-description {
+        font-size: 0.7rem;
+        margin-top: 5px;
+    }
+
+    .audio-type-item {
+        margin-bottom: 5px;
+    }
+
+    .audio-type-item label {
+        font-size: 0.75rem;
+    }
+
+    .audio-type-toggle {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+
+    .audio-type-desc {
+        font-size: 0.65rem;
+        margin-bottom: 6px;
+    }
+
+    .audio-preset-section,
+    .audio-types-section {
+        margin-top: 10px;
+        padding-top: 8px;
+    }
+
+    .audio-preset-section h3,
+    .audio-types-section h3 {
+        font-size: 0.8rem !important;
+        margin-bottom: 6px !important;
+    }
+
+    .audio-preset-card {
+        padding: 8px;
+    }
+
+    .audio-preset-name {
+        font-size: 0.75rem;
+        margin-bottom: 4px;
+    }
+
+    .audio-preset-desc {
+        font-size: 0.65rem;
+        margin-bottom: 6px;
+        line-height: 1.2;
+    }
+
+    .audio-preset-test-btn {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+
+    .volume-control {
+        gap: 6px;
+    }
+
+    .volume-value {
+        min-width: 35px;
+        font-size: 0.75rem;
+    }
+
+    .volume-slider {
+        height: 5px;
+    }
+
+    .volume-slider::-webkit-slider-thumb,
+    .volume-slider::-moz-range-thumb {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* 连连看游戏样式 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c, #4facfe, #00f2fe);
+    min-height: 100vh;
+    user-select: none;
+    /* 允许竖向滑动，禁止横向滑动 */
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: auto;
+    /* 性能优化 */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeSpeed;
+}
+
+html {
+    /* 允许竖向滑动，禁止横向滑动 */
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
+}
+
+/* 背景动画粒子 - 已禁用 */
+.background-particles {
+    display: none;
+}
+
+.game-container {
+    max-width: none;
+    margin: 0 auto;
+    padding: 5px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 100%;
+}
+
+.game-header {
+    background: transparent;
+    border-radius: 6px;
+    padding: 6px 8px;
+    margin-bottom: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 10;
+    flex-shrink: 0;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+/* 原有游戏头部样式已在上方重新定义 */
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    flex-wrap: wrap;
+}
+
+.game-info > div {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    flex: 0 0 auto;
+    justify-content: center;
+    min-width: 0;
+}
+
+.score, .time {
+    flex: 0 0 auto;
+    min-width: 45px;
+    max-width: 55px;
+}
+
+.score > span:first-child,
+.time > span:first-child {
+    font-size: 0.65rem;
+}
+
+.score > span:last-child,
+.time > span:last-child {
+    font-size: 0.75rem;
+}
+
+.game-info > div > span:first-child {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    white-space: nowrap;
+}
+
+.game-info > div > span:last-child {
+    font-size: 0.9rem;
+    color: #FFD700;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.6), 1px 1px 3px rgba(0, 0, 0, 0.8);
+    white-space: nowrap;
+}
+
+.game-selectors {
+    margin-top: 3px;
+    padding-top: 3px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.selector-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.selector-group label {
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+    font-size: 0.7rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.custom-select {
+    position: relative;
+    min-width: 90px;
+    z-index: 100;
+}
+
+.select-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2px 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: white;
+    color: #4a5568;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.select-header:hover {
+    border-color: #667eea;
+    background: #f8fafc;
+}
+
+.custom-select.active .select-header {
+    border-color: #667eea;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.select-arrow {
+    font-size: 0.7rem;
+    transition: transform 0.3s ease;
+    color: #667eea;
+}
+
+.custom-select.active .select-arrow {
+    transform: rotate(180deg);
+}
+
+.select-options {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #667eea;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-5px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.custom-select.active .select-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.select-option {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+}
+
+.select-option:hover {
+    background: #667eea;
+    color: white;
+}
+
+.select-option:not(:last-child) {
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.custom-size-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    padding-top: 3px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.custom-input-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.custom-input-group label {
+    font-weight: 600;
+    color: white;
+    font-size: 0.75rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.game-controls-header {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.control-group {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.control-group .btn {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    border-radius: 5px;
+    min-width: 55px;
+}
+
+/* 模式控制按钮样式 */
+.mode-controls {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.mode-controls.show {
+    display: flex;
+}
+
+.custom-mode-controls {
+    /* 自定义模式按钮样式 */
+}
+
+.adventure-mode-controls {
+    /* 闯关模式按钮样式 */
+}
+
+.custom-input {
+    width: 40px;
+    padding: 2px 4px;
+    border: 1px solid #e2e8f0;
+    border-radius: 3px;
+    background: white;
+    color: #4a5568;
+    font-size: 0.7rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.custom-input:hover {
+    border-color: #667eea;
+}
+
+.custom-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.game-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.game-board {
+    background: transparent;
+    border-radius: 6px;
+    padding: 10px;
+    margin: 8px 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    display: grid;
+    gap: 1px;
+    /*max-width: 99vw;*/
+    max-height: 92vh;
+    overflow: visible;
+    justify-content: center;
+    align-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.tile {
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 移除backdrop-filter，使用纯色背景提升性能 */
+    background: rgba(255, 255, 255, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    /* 进一步简化阴影 */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+    /* 性能优化 - GPU加速 */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    /* 极简过渡效果 - transform和opacity，超短时长30ms */
+    transition: transform 0.03s ease-out, opacity 0.03s ease-out;
+    /* 强制使用合成层 */
+    will-change: transform;
+}
+
+.tile::after {
+    content: attr(data-symbol);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 1;
+    pointer-events: none;
+    /* 使用text-shadow代替filter，性能更好 */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.tile:hover {
+    /* 悬停效果已移除 */
+}
+
+.tile:active {
+    /* 点击时轻微缩放反馈 - 更快更简洁 */
+    transform: scale(0.92) translateZ(0);
+}
+
+.tile.selected {
+    /* 使用纯色替代渐变，性能更好 */
+    background: #667eea;
+    color: white;
+    border: 2px solid #fff;
+    /* 轻微放大反馈 */
+    transform: scale(1.03) translateZ(0);
+}
+
+.tile.matched {
+    /* 立即隐藏 */
+    display: none;
+    pointer-events: none;
+}
+
+.tile.hint {
+    border-color: #ffc107;
+    border-width: 3px;
+    /* 超简洁提示动画 - 仅1次，0.4s */
+    animation: hintPulse 0.4s ease-out 1;
+}
+
+@keyframes hintPulse {
+    0%, 100% {
+        transform: scale(1) translateZ(0);
+    }
+    50% {
+        transform: scale(1.06) translateZ(0);
+    }
+}
+
+
+@keyframes slideInFromBottom {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    color: white;
+}
+
+.btn-hint {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    color: white;
+}
+
+.btn-shuffle {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #fd7e14 0%, #e85d04 100%);
+    color: white;
+}
+
+.audio-toggle {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 8px 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 45px;
+}
+
+.audio-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.audio-toggle:active {
+    transform: translateY(0);
+}
+
+.game-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.game-overlay.show {
+    display: flex;
+}
+
+.overlay-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+}
+
+.overlay-content h2 {
+    color: #4a5568;
+    margin: 0 0 20px 0;
+    font-size: 2rem;
+}
+
+.overlay-content p {
+    color: #718096;
+    margin: 0 0 30px 0;
+    font-size: 1.1rem;
+}
+
+.path-line {
+    position: absolute;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.path-segment {
+    background: #667eea;
+    position: absolute;
+    opacity: 0.8;
+}
+
+.path-horizontal {
+    height: 3px;
+}
+
+.path-vertical {
+    width: 3px;
+}
+
+.connection-line {
+    position: absolute;
+    pointer-events: none;
+    z-index: 15;
+    opacity: 0;
+    /* 极速连线动画 - 80ms */
+    animation: connectionAnimation 0.08s linear;
+}
+
+.connection-segment {
+    position: absolute;
+    /* 简化背景，移除渐变 */
+    background: #FFD700;
+    border-radius: 1px;
+    /* 移除阴影，进一步提升性能 */
+}
+
+.connection-horizontal {
+    /* height 由 JavaScript 动态设置 */
+}
+
+.connection-vertical {
+    /* width 由 JavaScript 动态设置 */
+}
+
+@keyframes connectionAnimation {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-container {
+        padding: 8px;
+        max-width: 100vw;
+        overflow-x: hidden;
+    }
+
+    .game-board {
+        max-width: none;
+        /*max-height: 90vh;*/
+        height: auto;
+        min-height: 280px;
+        gap: 1px;
+        padding: 6px;
+        box-sizing: border-box;
+    }
+
+    .tile {
+        aspect-ratio: 1;
+    }
+
+    .game-header {
+        margin: 3px;
+        padding: 4px 6px;
+    }
+
+    .game-header h1 {
+        font-size: 1.1rem;
+        margin: 0 0 3px 0;
+    }
+
+    .game-info {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 3px;
+        margin-bottom: 4px;
+        padding: 6px 8px;
+    }
+
+    .game-info > div {
+        padding: 3px 6px;
+    }
+
+    .score, .time {
+        min-width: 42px;
+        max-width: 52px;
+    }
+
+    .score > span:first-child,
+    .time > span:first-child {
+        font-size: 0.6rem;
+    }
+
+    .score > span:last-child,
+    .time > span:last-child {
+        font-size: 0.7rem;
+    }
+
+    .game-info > div > span:first-child {
+        font-size: 0.65rem;
+    }
+
+    .game-info > div > span:last-child {
+        font-size: 0.8rem;
+    }
+
+    .config-display {
+        flex: 1 1 auto;
+        max-width: calc(100% - 95px);
+    }
+
+    .config-display span {
+        font-size: 0.58rem;
+    }
+
+    .progress-bar-container {
+        padding: 6px 0;
+        margin-top: 4px;
+    }
+
+    .progress-bar-track {
+        height: 18px;
+    }
+
+    .progress-bar-text {
+        font-size: 0.7rem;
+    }
+
+    .game-selectors {
+        gap: 6px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 3px;
+        padding-top: 3px;
+    }
+
+    .selector-group {
+        flex-direction: column;
+        gap: 2px;
+        text-align: center;
+    }
+
+    .selector-group label {
+        font-size: 0.65rem;
+    }
+
+    .custom-select {
+        min-width: 85px;
+    }
+
+    .select-header {
+        font-size: 0.65rem;
+        padding: 2px 4px;
+    }
+
+    .select-option {
+        font-size: 0.65rem;
+        padding: 3px 4px;
+    }
+
+    .custom-size-controls {
+        flex-direction: row;
+        gap: 6px;
+        margin-top: 3px;
+        padding-top: 3px;
+    }
+
+    .custom-input-group label {
+        font-size: 0.65rem;
+    }
+
+    .custom-input {
+        width: 35px;
+        font-size: 0.65rem;
+        padding: 2px 4px;
+    }
+
+    .game-controls-header {
+        flex-direction: row;
+        gap: 8px;
+        margin-top: 6px;
+        padding-top: 6px;
+    }
+
+    .control-group {
+        gap: 4px;
+    }
+
+    .control-group .btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+        min-width: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 3px;
+    }
+
+    .game-board {
+        max-width: none;
+        /*max-height: 88vh;*/
+        gap: 1px;
+        padding: 4px;
+        box-sizing: border-box;
+        min-height: 240px;
+    }
+
+    .tile {
+        aspect-ratio: 1;
+    }
+
+    .game-header {
+        margin: 2px;
+        padding: 3px 4px;
+    }
+
+    .game-header h1 {
+        font-size: 0.95rem;
+        margin: 0 0 2px 0;
+    }
+
+    .game-info {
+        gap: 2px;
+        margin-bottom: 3px;
+        padding: 5px 6px;
+    }
+
+    .game-info > div {
+        padding: 2px 4px;
+    }
+
+    .score, .time {
+        min-width: 38px;
+        max-width: 48px;
+    }
+
+    .score > span:first-child,
+    .time > span:first-child {
+        font-size: 0.55rem;
+    }
+
+    .score > span:last-child,
+    .time > span:last-child {
+        font-size: 0.65rem;
+    }
+
+    .game-info > div > span:first-child {
+        font-size: 0.55rem;
+    }
+
+    .game-info > div > span:last-child {
+        font-size: 0.7rem;
+    }
+
+    .config-display {
+        flex: 1 1 auto;
+        max-width: calc(100% - 85px);
+    }
+
+    .config-display span {
+        font-size: 0.5rem;
+    }
+
+    .progress-bar-container {
+        padding: 4px 0;
+        margin-top: 3px;
+    }
+
+    .progress-bar-track {
+        height: 16px;
+    }
+
+    .progress-bar-text {
+        font-size: 0.65rem;
+    }
+
+    .game-selectors {
+        gap: 4px;
+        margin-top: 2px;
+        padding-top: 2px;
+    }
+
+    .selector-group label {
+        font-size: 0.55rem;
+    }
+
+    .custom-select {
+        min-width: 75px;
+    }
+
+    .select-header {
+        font-size: 0.55rem;
+        padding: 1px 3px;
+    }
+
+    .select-option {
+        font-size: 0.55rem;
+        padding: 3px 3px;
+    }
+
+    .select-arrow {
+        font-size: 0.5rem;
+    }
+
+    .custom-size-controls {
+        margin-top: 1px;
+        padding-top: 1px;
+        gap: 3px;
+    }
+
+    .custom-input {
+        width: 28px;
+        font-size: 0.55rem;
+        padding: 1px 2px;
+    }
+
+    .custom-input-group label {
+        font-size: 0.5rem;
+    }
+
+    .game-controls-header {
+        gap: 4px;
+        margin-top: 3px;
+        padding-top: 3px;
+    }
+
+    .control-group {
+        gap: 2px;
+    }
+
+    .control-group .btn {
+        padding: 3px 6px;
+        font-size: 0.6rem;
+        min-width: 40px;
+    }
+}
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media only screen and (min-width: 35em) {
+  /* Style adjustments for viewports that meet the condition */
+}
+
+@media print,
+  (-webkit-min-device-pixel-ratio: 1.25),
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
+
+/* ==========================================================================
+   Background Manager Styles
+   ========================================================================== */
+
+/* 自定义背景容器 */
+.game-container.custom-background {
+    background-attachment: fixed;
+    transition: background 0.5s ease;
+}
+
+/* 动画背景效果 */
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.game-container.animated-background {
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+}
+
+/* 模式选择界面的动画背景 */
+.mode-selection-screen.animated-background {
+    background-size: 400% 400%;
+    animation: gradient-shift 15s ease infinite;
+}
+
+/* 背景选择器弹窗 */
+.background-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 10001;
+    backdrop-filter: blur(5px);
+}
+
+.background-modal.show {
+    display: flex;
+}
+
+.background-modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 650px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* Tab导航样式 */
+.background-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 20px 0;
+    border-bottom: 2px solid #e2e8f0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+
+.background-tab {
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #718096;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.background-tab:hover {
+    color: #667eea;
+    background: #f7fafc;
+}
+
+.background-tab.active {
+    color: #667eea;
+    border-bottom-color: #667eea;
+    background: #f7fafc;
+}
+
+/* Tab内容区 */
+.background-tab-content {
+    min-height: 300px;
+    padding: 20px 0;
+}
+
+.tab-pane {
+    display: none;
+}
+
+.tab-pane.active {
+    display: block;
+}
+
+/* 自定义上传区域 */
+.custom-upload-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+}
+
+.background-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.background-modal-header h2 {
+    color: #4a5568;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.background-close-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.background-close-btn:hover {
+    background: #cbd5e0;
+    transform: rotate(90deg);
+}
+
+.background-section {
+    margin-bottom: 25px;
+}
+
+.background-section h3 {
+    color: #2d3748;
+    font-size: 1.1rem;
+    margin: 0 0 15px 0;
+}
+
+.background-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.background-option {
+    height: 80px;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.background-option:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-color: #667eea;
+}
+
+.background-option.active {
+    border-color: #667eea;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+
+.background-option .background-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 5px;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.upload-background-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.upload-background-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.reset-background-btn {
+    width: 100%;
+    padding: 12px;
+    background: #e2e8f0;
+    color: #4a5568;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.reset-background-btn:hover {
+    background: #cbd5e0;
+}
+
+.background-btn {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 6px 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.background-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .background-modal-content {
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .background-modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .background-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+
+    .background-option {
+        height: 70px;
+    }
+}
+
+@media (max-width: 480px) {
+    .background-modal-content {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .background-grid {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 8px;
+    }
+
+    .background-option {
+        height: 60px;
+    }
+
+    .background-option .background-label {
+        font-size: 0.6rem;
+        padding: 3px;
+    }
+}
+
+/* ==========================================================================
+   Configuration Modal Styles
+   ========================================================================== */
+
+/* 配置弹框 */
+.config-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.config-modal.show {
+    display: flex;
+}
+
+.config-modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 650px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.config-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.config-modal-header h2 {
+    color: #4a5568;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.config-close-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.config-close-btn:hover {
+    background: #cbd5e0;
+    transform: rotate(90deg);
+}
+
+/* 配置表单 */
+.config-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.config-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.config-group label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.config-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+.config-option {
+    background: white;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4a5568;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.config-option:hover {
+    border-color: #667eea;
+    background: #f7fafc;
+    transform: translateY(-2px);
+}
+
+.config-option.active {
+    border-color: #667eea;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+/* 自定义尺寸输入 */
+.custom-size-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 15px;
+    background: #f7fafc;
+    border-radius: 12px;
+}
+
+.custom-size-input input {
+    width: 80px;
+    padding: 8px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.custom-size-input input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.custom-size-input span {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #4a5568;
+}
+
+/* 确认按钮 */
+.config-confirm-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.config-confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* 配置显示区域 */
+.config-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    max-width: calc(100% - 110px);
+    background: rgba(102, 126, 234, 0.2);
+    border: 1.5px solid rgba(102, 126, 234, 0.4);
+    border-radius: 10px;
+    padding: 6px 10px;
+}
+
+.config-display span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    letter-spacing: 0.3px;
+}
+
+/* 进度条容器 */
+.progress-bar-container {
+    width: 100%;
+    padding: 4px 0;
+    margin-top: 3px;
+}
+
+.progress-bar-wrapper {
+    width: 100%;
+}
+
+.progress-bar-track {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 10px;
+    transition: width 0.3s ease, background 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.progress-bar-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.8);
+    z-index: 1;
+    white-space: nowrap;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .config-modal-content {
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .config-modal-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .config-options {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 8px;
+    }
+
+    .config-option {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .custom-size-input {
+        padding: 12px;
+    }
+
+    .custom-size-input input {
+        width: 70px;
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .config-modal-content {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .config-modal-header h2 {
+        font-size: 1rem;
+    }
+
+    .config-options {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 6px;
+    }
+
+    .config-option {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+
+    .config-group label {
+        font-size: 0.9rem;
+    }
+
+    .custom-size-input {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .custom-size-input input {
+        width: 60px;
+        padding: 5px 8px;
+        font-size: 0.8rem;
+    }
+
+    .config-confirm-btn {
+        padding: 12px;
+        font-size: 0.9rem;
+    }
+}
+
+
+/* ==========================================================================
+   Level Select Modal Styles
+   ========================================================================== */
+
+/* 关卡选择弹窗 */
+.level-select-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+}
+
+.level-select-modal.show {
+    display: flex;
+}
+
+.level-select-content {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 700px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.level-select-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.level-select-header h2 {
+    color: #4a5568;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.level-select-header .close-btn {
+    background: #e2e8f0;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.level-select-header .close-btn:hover {
+    background: #cbd5e0;
+    transform: rotate(90deg);
+}
+
+.level-select-info {
+    margin-bottom: 20px;
+    padding: 12px;
+    background: #f7fafc;
+    border-radius: 10px;
+}
+
+.level-select-info p {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    color: #4a5568;
+    font-weight: 600;
+}
+
+.level-select-info span {
+    color: #667eea;
+    font-weight: bold;
+}
+
+.unlock-all-btn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(245, 87, 108, 0.3);
+}
+
+.unlock-all-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 87, 108, 0.5);
+}
+
+.unlock-all-btn:active {
+    transform: translateY(0);
+}
+
+.level-select-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 12px;
+}
+
+.level-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 15px 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.level-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.level-btn.locked {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.level-btn.locked:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.level-btn.completed {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+.level-btn.current {
+    border-color: #ffd700;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.level-number {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.level-name {
+    font-size: 0.75rem;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.level-btn .completed-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #48bb78;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.btn-info {
+    background: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+    color: white;
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .level-select-content {
+        padding: 20px;
+        max-height: 85vh;
+    }
+
+    .level-select-header h2 {
+        font-size: 1.2rem;
+    }
+
+    .level-select-grid {
+        grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+        gap: 10px;
+    }
+
+    .level-btn {
+        padding: 12px 8px;
+    }
+
+    .level-number {
+        font-size: 1.1rem;
+    }
+
+    .level-name {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .level-select-content {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .level-select-header h2 {
+        font-size: 1rem;
+    }
+
+    .level-select-info p {
+        font-size: 0.85rem;
+    }
+
+    .level-select-grid {
+        grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+        gap: 8px;
+    }
+
+    .level-btn {
+        padding: 10px 6px;
+    }
+
+    .level-number {
+        font-size: 1rem;
+    }
+
+    .level-name {
+        font-size: 0.65rem;
+    }
+}
+
